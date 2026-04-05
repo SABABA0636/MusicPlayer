@@ -1,0 +1,289 @@
+:root {
+    --vol-thumb-appearance: none;
+    --vol-thumb-background-color: rgb(0, 0, 0);
+    --vol-thumb-width: 35px;
+    --vol-thumb-height: 20px;
+    --vol-thumb-border-radius: 5px;
+    --vol-thumb-border: 1px solid white;
+}
+
+#controlPanel {
+    width: 600px;
+    margin: 20px;
+    border: 2px solid black;
+    box-shadow: 5px 5px 10px gray;
+    padding: 30px;
+    background-color: rgb(191, 197, 199);
+    border-radius: 10px;
+}
+
+#btnContainer {
+    display: flex;                /* 啟用 Flexbox */
+    justify-content: space-between; /* 元素之間平均分佈空間 */
+    align-items: center;          /* 垂直置中對齊 (讓選單和按鈕高度一致) */
+    padding: 10px 0;              /* 上下留一點空間 */
+    margin: 10px 0;               /* 與其他區塊分隔 */
+}
+
+#controlPanel span {
+    cursor: pointer;
+    padding: 2px;
+    font-size: 2.5rem;
+    font-family: webdings;
+    margin: 2px;
+    color: white;
+    border: none;
+    box-shadow: 0px 0px 2px black;
+    border-radius: 50%;
+
+}
+
+#controlPanel div {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+
+#musicList {
+    width: 100%;
+    font-size: 1.5rem;
+    text-align: center;
+    background-color: rgb(217, 233, 228);
+    font-weight: 900;
+}
+
+#controlPanel input[type="button"] {
+    border-width: 1px;
+    border-radius: 50%;
+}
+
+#controlPanel input[type="range"] {
+    appearance: none;
+    width: 82%;
+    border: 1px solid gray;
+    height: 10px;
+    background-color: lightgray;
+    border-radius: 10px;
+}
+
+#controlPanel input[type="range"]::-webkit-slider-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    width: var(--vol-thumb-width);
+    height: var(--vol-thumb-height);
+    border-radius: var(--vol-thumb-border-radius);
+    border: var(--vol-thumb-border);
+}
+
+#controlPanel input[type="range"]::-moz-range-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    width: var(--vol-thumb-width);
+    height: var(--vol-thumb-height);
+    border-radius: var(--vol-thumb-border-radius);
+    border: var(--vol-thumb-border);
+}
+
+/* 修改 player.css 的 body 部分 */
+body {
+    /* 不使用圖片，改用放射狀漸層 (由深灰到黑) */
+    background: radial-gradient(circle, #4b4b4b 0%, #000000 100%);
+
+    /* 確保填滿視窗並置中 */
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 1. 底部 Logo 旋轉專用動畫 */
+@keyframes rotateLogo {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 控制 Logo 的 class */
+.logo-rotate {
+    /* 5秒轉一圈，線性速度，無限循環 */
+    animation: rotateLogo 5s linear infinite;
+    animation-play-state: paused;
+    /* 預設狀態是暫停的 */
+}
+
+.logo-running {
+    animation-play-state: running !important;
+    /* 播放時切換成這個 */
+}
+
+/* 2. 專輯封面樣式 */
+#albumContainer {
+    width: 150px;
+    height: 150px;
+    margin: 10px auto;
+    border: 3px solid white;
+    box-shadow: 2px 2px 5px gray;
+    overflow: hidden;
+    /* 確保圖片不溢出 */
+    background: #000;
+}
+
+#albumCover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 讓圖片填滿框框且不變形 */
+}
+
+
+#lyricsContainer {
+    height: 100px;
+    width: 100%;
+    /* 確保寬度填滿 */
+    overflow: hidden;
+    /* 背景維持半透明白色，這樣看黑色文字比較清楚 */
+    background-color: rgba(255, 255, 255, 0.5);
+    margin: 10px 0;
+    border-radius: 5px;
+    padding: 5px 0;
+    position: relative;
+    /* [重要] 設定為相對定位，讓裡面的畫布可以對齊它 */
+}
+
+/* 新增：視覺化畫布的樣式 */
+#visualizerCanvas {
+    position: absolute;
+    /* 絕對定位 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.6;
+    /* 透明度 0.6*/
+    pointer-events: none;
+    /* 讓滑鼠點擊穿透畫布，不影響操作 */
+}
+
+#lyricsList {
+    position: relative;
+    /* 相對定位 */
+    z-index: 10;
+    /* 層級設為 10，確保文字浮在畫布上面 */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    transition: transform 0.3s ease-out;
+}
+
+#lyricsList li {
+    height: 25px;
+    line-height: 25px;
+    font-size: 16px;
+    color: #000;
+    /* 文字純黑，對比比較清楚 */
+    font-weight: bold;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+    transition: all 0.3s;
+}
+
+#lyricsList li.active {
+    color: #e74c3c;
+    /* 唱到的字變紅色 */
+    font-size: 20px;
+    /* 字變大 */
+    transform: scale(1.1);
+}
+
+/* 底部資訊區塊容器：設定為彈性盒子，左右排列 */
+.bottom-info-box {
+    display: flex;
+    /* 啟用 Flex 排版 */
+    justify-content: space-around;
+    /* 讓文字和圖片左右平均分佈 */
+    align-items: center;
+    /* 垂直置中對齊 */
+    margin-top: 15px;
+    /* 與上方進度條拉開一點距離 */
+}
+
+/* 左側文字群組 */
+.text-group {
+    text-align: left;
+    /* 文字靠左對齊比較整齊 */
+    font-size: 1.2rem;
+    /* 字體大小微調 */
+    line-height: 1.5;
+    /* 行高增加一點，比較好閱讀 */
+}
+
+/* 確保時間顯示和其他文字一致 */
+#musicTime {
+    font-weight: bold;
+    color: #333;
+}
+
+/* 設定 Logo 大小與位置 */
+#bottomLogo {
+    width: 25% !important;
+    /* 設定寬度佔 25%，!important 覆蓋原本設定 */
+    height: auto;
+    /* 高度自動 */
+    max-width: 100px;
+    /* 限制最大寬度，避免圖片太大 */
+    object-fit: contain;
+}
+
+/* Chrome, Safari, Edge  */
+#progressBar::-webkit-slider-thumb {
+    width: 15px !important;
+    /* 寬度變小，使用 !important 強制覆蓋 */
+    height: 15px !important;
+    /* 高度變小 */
+    border-radius: 50% !important;
+    /* 變成圓形 */
+    background-color: rgb(50, 50, 50) !important;
+    /* 稍微深一點的顏色區分 */
+    border: 1px solid #ccc !important;
+    margin-top: -2.5px;
+    /* 微調垂直位置讓它對齊軌道中心 (視情況調整) */
+}
+
+/* Firefox */
+#progressBar::-moz-range-thumb {
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 50% !important;
+    background-color: rgb(50, 50, 50) !important;
+    border: 1px solid #ccc !important;
+}
+
+
+/* 倍速下拉選單樣式 */
+#speedList {
+    font-size: 1.2rem;       /* 字體大小 */
+    font-weight: bold;       
+    padding: 2px 5px;        /* 內距 */
+    margin: 2px;             /* 與其他按鈕保持距離 */
+    border-radius: 5px;      /* 圓角矩形 */
+    border: 2px solid #555;  /* 邊框顏色 */
+    background-color: #eee;  /* 背景色 */
+    color: #333;             /* 文字顏色 */
+    cursor: pointer;         /* 滑鼠游標變成手指 */
+    vertical-align: middle;  /* 讓它跟旁邊的按鈕垂直對齊 */
+    width: 80px;             /* 固定寬度，整齊美觀 */
+    text-align: center;
+    height: 40px;            /* 高度設定跟旁邊按鈕差不多 */
+}
+
+/* 當滑鼠移過去時變色 */
+#speedList:hover {
+    background-color: #fff;
+    border-color: #000;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="player.css">
+
+</head>
+
+<body>
+    <audio src="Music/airball.mp3" id="myMusic"></audio>
+
+    <div id="controlPanel">
+        <div id="albumContainer">
+            <img id="albumCover" src="Music/cover_default.jpg" alt="專輯封面">
+        </div>
+
+        <select id="musicList" onchange="changeMusic()">
+            <option value="Music/airball.mp3">周杰倫-告白汽球</option>
+            <option value="Music/elysees.mp3">Elysees</option>
+            <option value="Music/moon.mp3">五月天-私奔到月球</option>
+            <option value="Music/nothing.mp3">Nothing Ganna Change My Love For You</option>
+            <option value="Music/rain.mp3">Rhythm Of The Rain</option>
+            <option value="Music/travel.mp3">校長-帶你去旅行</option>
+        </select>
+
+        <div id="lyricsContainer">
+            <canvas id="visualizerCanvas" width="540" height="100"></canvas>
+            <ul id="lyricsList">
+                <li>準備播放...</li>
+            </ul>
+        </div>
+
+        <hr>
+        <div id="btnContainer">
+            <span onclick="playMusic(event)" id="btnPlay" title="播放/暫停">4</span>
+            <!-- <span  onclick="pauseMusic()">暫停</span>  -->
+            <span onclick="stopMusic()" title="停止">&lt;</span>
+            <span onclick="changeMusicBtn(-1)" title="上一首">9</span>
+            <span onclick="changeTime(-5)" title="倒退5秒">7</span>
+            <span onclick="changeTime(5)" title="快進5秒">8</span>
+            <span onclick="changeMusicBtn(1)" title="下一首">:</span>
+            <span onclick="setmute()" title="靜音">U</span>
+            <span onclick="toggleLoop()" id="btnLoop" title="單曲循環">q</span>
+            <span onclick="toggleRandom()" id="btnRandom" title="隨機播放">s</span>
+            <select id="speedList" onchange="changeSpeed()">
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2.0">2.0x</option>
+            </select>
+        </div>
+
+        <hr>
+        <input type="range" id="volRangeBar" oninput="volChangeByRangeBar()" value="70">
+        <input type="button" value="-" onclick="volChange(-1)">
+        <input type="button" value="+" onclick="volChange(1)">
+        <input type="text" id="volInfo" readonly style="width:30px; text-align:center;">
+
+        <input type="range" id="progressBar" value="0" min="0" oninput="setProgressBar()">
+        <hr>
+        <div class="bottom-info-box">
+            <div class="text-group">
+                <div id="musicTime">00:00/00:00</div>
+                <div>歡迎使用我的播放器</div>
+                <div>正常</div>
+            </div>
+
+            <img id="bottomLogo" src="logo.png" title="勞動力發展署logo">
+        </div>
+
+
+    </div>
+
+
+    <script src="player.js"></script>
+</body>
+
+</html>
